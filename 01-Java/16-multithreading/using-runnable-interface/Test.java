@@ -12,8 +12,8 @@ class MyThread implements Runnable{
 public class Test{
     public static void main(String[] args) {
         // multithreading using runnable interface
-        MyThread mt = new MyThread();
-        Thread th = new Thread(mt);
+        MyThread mt = new MyThread(); //not a thread, its just implementing
+        Thread th = new Thread(mt); //obj                                                        th is like horse and mt is like cart attached to it
         th.start();
         
         int i =0;
