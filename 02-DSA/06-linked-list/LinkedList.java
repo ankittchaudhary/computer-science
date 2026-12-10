@@ -378,4 +378,32 @@ public class LinkedList {
 
     // remove duplicate (O(n)) using HashSet
 
+    //reverse between
+   public void reverseBetween(int indx1, int indx2){
+    if(indx1==indx2) return ; //no need to reverse
+
+    Node dummy = new Node(0);
+    dummy.next=head; //dummy points to head
+    Node prev = dummy; //prev is dummy
+
+    //prev goes before the start index so
+    for(int i=0; i<indx1; i++){ 
+        prev=prev.next; //so now prev.next should points to start index
+    }
+
+    //
+    Node curr = prev.next; //the start index node
+    Node next = null;
+
+    //now reverse
+    for(int i =0; i<(indx2-indx1); i++){
+        //
+        next=curr.next;
+        curr.next=next.next; //so we can free and rev the node in between
+        next.next=prev.next;
+        prev.next=next;
+    }
+    //update head
+    head=dummy.next;
+   }
 }

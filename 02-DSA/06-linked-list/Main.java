@@ -85,5 +85,9 @@ public class Main{
         //remove duplicate
         ll1.removeDuplicate();
         ll1.printList();
+
+        //reverse between
+        ll1.reverseBetween(1, 3);
+        ll1.printList();
     }
 }
